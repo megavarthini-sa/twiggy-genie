@@ -74,11 +74,15 @@ export async function generateGeminiResponse(
     ] as any;
 
     const contents: any[] = [
-      {
-        role: "user",
-        parts: [{ text: prompt }],
-      },
-    ];
+  ...history.map((msg) => ({
+    role: msg.role === "assistant" ? "model" : "user",
+    parts: [{ text: msg.text }],
+  })),
+  {
+    role: "user",
+    parts: [{ text: prompt }],
+  },
+];
 
     for (let i = 0; i < 8; i++) {
       const response = await ai.models.generateContent({
