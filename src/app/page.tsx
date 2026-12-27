@@ -49,34 +49,36 @@ const categories = [
   "Desserts",
 ];
 
+function makeFoodCardSvg(bg: string, emoji: string, label: string) {
+  const svg = `<svg xmlns="http://w3.org" width="600" height="360" viewBox="0 0 600 360">
+    <rect width="600" height="360" fill="${bg}"/>
+    <circle cx="300" cy="155" r="88" fill="#ffffff" fill-opacity="0.7"/>
+    <text x="300" y="175" font-size="84" text-anchor="middle">${emoji}</text>
+    <text x="300" y="295" font-family="sans-serif" font-size="24" font-weight="bold" fill="#315B5B" text-anchor="middle">${label}</text>
+  </svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+
 const fallbackDishImages = [
-  { words: ["dosa", "dosai", "uttapam"], url: "https://unsplash.com" },
-  { words: ["idli", "idly", "vada", "vadai", "upma", "pongal"], url: "https://unsplash.com" },
-  { words: ["biryani", "biriyani", "pulao", "khichdi"], url: "https://unsplash.com" },
-  { words: ["rice", "lemon rice", "jeera rice", "fried rice"], url: "https://unsplash.com" },
-  { words: ["chicken", "chettinad", "kung pao", "rogan josh", "mutton"], url: "https://unsplash.com" },
-  { words: ["fish", "prawn", "crab", "coastal"], url: "https://unsplash.com" },
-  { words: ["paneer", "manchurian", "chilli"], url: "https://unsplash.com" },
-  { words: ["dal", "makhani", "bhaji", "pav bhaji", "curry", "masala"], url: "https://unsplash.com" },
-  { words: ["noodle", "noodles", "hakka", "chow mein"], url: "https://unsplash.com" },
-  { words: ["vada pav", "dabeli", "burger", "roll", "kathi"], url: "https://unsplash.com" },
-  { words: ["pani puri", "bhel", "chaat", "samosa", "pakora"], url: "https://unsplash.com" },
-  { words: ["paratha", "bhature", "chole", "naan", "roti", "parotta"], url: "https://unsplash.com" },
-  { words: ["salad", "quinoa", "sprouts", "bowl", "thali"], url: "https://unsplash.com" },
-  { words: ["pizza"], url: "https://unsplash.com" },
-  { words: ["pasta", "macaroni"], url: "https://unsplash.com" },
-  { words: ["brownie", "cake", "pastry", "gulab", "jamun", "rasmalai", "chikki", "custard", "sweet", "dessert"], url: "https://unsplash.com" },
-  { words: ["ice cream", "kulfi", "falooda"], url: "https://unsplash.com" },
+  { words: ["dosa", "dosai", "uttapam"], url: makeFoodCardSvg("#FDE4CF", "🥞", "Crispy South Indian Dosa") },
+  { words: ["idli", "idly", "vada", "vadai", "upma", "pongal"], url: makeFoodCardSvg("#FBF8CC", "🍛", "Steamed Tiffin Special") },
+  { words: ["biryani", "biriyani", "pulao", "khichdi"], url: makeFoodCardSvg("#FFCFD2", "🍲", "Aromatic Dum Biryani") },
+  { words: ["rice", "lemon rice", "jeera rice", "fried rice"], url: makeFoodCardSvg("#F1C0E8", "🍚", "Flavorful Rice Bowl") },
+  { words: ["chicken", "chettinad", "kung pao", "rogan josh", "mutton"], url: makeFoodCardSvg("#FDE4CF", "🍗", "Spiced Meat Delicacy") },
+  { words: ["fish", "prawn", "crab", "coastal"], url: makeFoodCardSvg("#CFBAF0", "🦐", "Coastal Seafood Special") },
+  { words: ["paneer", "manchurian", "chilli"], url: makeFoodCardSvg("#B9FBC0", "🧀", "Rich Paneer & Veg") },
+  { words: ["dal", "makhani", "bhaji", "pav bhaji", "curry", "masala"], url: makeFoodCardSvg("#FBF8CC", "🥘", "Signature Curry & Masala") },
+  { words: ["noodle", "noodles", "hakka", "chow mein"], url: makeFoodCardSvg("#A3C4F3", "🍜", "Wok-Tossed Noodles") },
+  { words: ["vada pav", "dabeli", "burger", "roll", "kathi"], url: makeFoodCardSvg("#FFCFD2", "🌯", "Street Roll & Bite") },
+  { words: ["pani puri", "bhel", "chaat", "samosa", "pakora"], url: makeFoodCardSvg("#FDE4CF", "🥟", "Tangy Indian Chaat") },
+  { words: ["paratha", "bhature", "chole", "naan", "roti", "parotta"], url: makeFoodCardSvg("#FBF8CC", "🫓", "Fresh Indian Breads") },
+  { words: ["salad", "quinoa", "sprouts", "bowl", "thali"], url: makeFoodCardSvg("#B9FBC0", "🥗", "Wholesome Healthy Bowl") },
+  { words: ["pizza", "pasta", "macaroni"], url: makeFoodCardSvg("#FFCFD2", "🍕", "Cheesy Italian Treat") },
+  { words: ["brownie", "cake", "pastry", "gulab", "jamun", "rasmalai", "chikki", "custard", "sweet", "dessert", "ice cream", "kulfi"], url: makeFoodCardSvg("#F1C0E8", "🍨", "Sweet Dessert Delight") },
 ];
 
 function getDishImage(dish: Dish) {
-  if (
-    dish.imageUrl &&
-    dish.imageUrl.includes("https://unsplash.com")
-  ) {
-    return dish.imageUrl;
-  }
-
   const name = dish.name.toLowerCase();
 
   const match = fallbackDishImages.find((rule) =>
@@ -85,15 +87,9 @@ function getDishImage(dish: Dish) {
 
   if (match) return match.url;
 
-  const extraImages = [
-    "https://unsplash.com",
-    "https://unsplash.com",
-    "https://unsplash.com",
-    "https://unsplash.com",
-  ];
-
-  return extraImages[dish.name.length % extraImages.length];
+  return makeFoodCardSvg("#E9E5F2", "🍽️", dish.restaurant?.cuisine || "Chef's Special");
 }
+
 
 export default function Home() {
   const router = useRouter();
@@ -371,13 +367,16 @@ async function addDishToCart(dishId: string) {
           </form>
         </div>
 
-        <div className="overflow-hidden rounded-[30px] border border-[#EEDAD4] shadow-lg">
+              <div className="overflow-hidden rounded-[30px] border border-[#EEDAD4] shadow-lg">
           <img
-            src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=1000"
-            alt="South Indian dosa"
+            src={makeFoodCardSvg("#FDE4CF", "🌿✨", "Twiggy Genie · Chennai Food Magic")}
+            alt="Twiggy Genie Special"
             className="h-[300px] w-full object-cover md:h-[380px]"
           />
         </div>
+
+
+
       </section>
 
       {/* GENIE'S CRAVING STRIP */}
