@@ -50,24 +50,26 @@ const categories = [
 ];
 
 const fallbackDishImages = [
-  { words: ["dosa", "dosai", "uttapam"], url: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=600" },
-  { words: ["idli", "idly", "vada", "pongal"], url: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600" },
-  { words: ["biryani", "biriyani", "pulao"], url: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600" },
-  { words: ["rice", "fried rice"], url: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600" },
-  { words: ["chicken", "mutton", "fish", "prawn", "egg"], url: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" },
-  { words: ["paneer", "manchurian", "chilli"], url: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600" },
-  { words: ["noodle", "noodles", "chow mein"], url: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600" },
-  { words: ["pizza"], url: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" },
-  { words: ["burger"], url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" },
-  { words: ["pasta", "macaroni"], url: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" },
-  { words: ["cake", "pastry", "brownie"], url: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" },
-  { words: ["ice cream", "kulfi"], url: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" },
-  { words: ["samosa", "pakora", "bajji"], url: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=600" },
-  { words: ["parotta", "paratha", "naan", "chapati", "roti"], url: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600" },
+  { words: ["dosa", "dosai", "uttapam"], url: "https://unsplash.com" },
+  { words: ["idli", "idly", "vada", "vadai", "upma", "pongal"], url: "https://unsplash.com" },
+  { words: ["biryani", "biriyani", "pulao", "khichdi"], url: "https://unsplash.com" },
+  { words: ["rice", "lemon rice", "jeera rice", "fried rice"], url: "https://unsplash.com" },
+  { words: ["chicken", "chettinad", "kung pao", "rogan josh", "mutton"], url: "https://unsplash.com" },
+  { words: ["fish", "prawn", "crab", "coastal"], url: "https://unsplash.com" },
+  { words: ["paneer", "manchurian", "chilli"], url: "https://unsplash.com" },
+  { words: ["dal", "makhani", "bhaji", "pav bhaji", "curry", "masala"], url: "https://unsplash.com" },
+  { words: ["noodle", "noodles", "hakka", "chow mein"], url: "https://unsplash.com" },
+  { words: ["vada pav", "dabeli", "burger", "roll", "kathi"], url: "https://unsplash.com" },
+  { words: ["pani puri", "bhel", "chaat", "samosa", "pakora"], url: "https://unsplash.com" },
+  { words: ["paratha", "bhature", "chole", "naan", "roti", "parotta"], url: "https://unsplash.com" },
+  { words: ["salad", "quinoa", "sprouts", "bowl", "thali"], url: "https://unsplash.com" },
+  { words: ["pizza"], url: "https://unsplash.com" },
+  { words: ["pasta", "macaroni"], url: "https://unsplash.com" },
+  { words: ["brownie", "cake", "pastry", "gulab", "jamun", "rasmalai", "chikki", "custard", "sweet", "dessert"], url: "https://unsplash.com" },
+  { words: ["ice cream", "kulfi", "falooda"], url: "https://unsplash.com" },
 ];
 
 function getDishImage(dish: Dish) {
-  // Only use database imageUrl if it is a direct image link (not just unsplash.com)
   if (
     dish.imageUrl &&
     dish.imageUrl.includes("https://unsplash.com")
