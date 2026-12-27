@@ -49,46 +49,39 @@ const categories = [
   "Desserts",
 ];
 
-function makeFoodCardSvg(bg: string, emoji: string, label: string) {
-  const svg = `<svg xmlns="http://w3.org" width="600" height="360" viewBox="0 0 600 360">
-    <rect width="600" height="360" fill="${bg}"/>
-    <circle cx="300" cy="155" r="88" fill="#ffffff" fill-opacity="0.7"/>
-    <text x="300" y="175" font-size="84" text-anchor="middle">${emoji}</text>
-    <text x="300" y="295" font-family="sans-serif" font-size="24" font-weight="bold" fill="#315B5B" text-anchor="middle">${label}</text>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
-
-const fallbackDishImages = [
-  { words: ["dosa", "dosai", "uttapam"], url: makeFoodCardSvg("#FDE4CF", "🥞", "Crispy South Indian Dosa") },
-  { words: ["idli", "idly", "vada", "vadai", "upma", "pongal"], url: makeFoodCardSvg("#FBF8CC", "🍛", "Steamed Tiffin Special") },
-  { words: ["biryani", "biriyani", "pulao", "khichdi"], url: makeFoodCardSvg("#FFCFD2", "🍲", "Aromatic Dum Biryani") },
-  { words: ["rice", "lemon rice", "jeera rice", "fried rice"], url: makeFoodCardSvg("#F1C0E8", "🍚", "Flavorful Rice Bowl") },
-  { words: ["chicken", "chettinad", "kung pao", "rogan josh", "mutton"], url: makeFoodCardSvg("#FDE4CF", "🍗", "Spiced Meat Delicacy") },
-  { words: ["fish", "prawn", "crab", "coastal"], url: makeFoodCardSvg("#CFBAF0", "🦐", "Coastal Seafood Special") },
-  { words: ["paneer", "manchurian", "chilli"], url: makeFoodCardSvg("#B9FBC0", "🧀", "Rich Paneer & Veg") },
-  { words: ["dal", "makhani", "bhaji", "pav bhaji", "curry", "masala"], url: makeFoodCardSvg("#FBF8CC", "🥘", "Signature Curry & Masala") },
-  { words: ["noodle", "noodles", "hakka", "chow mein"], url: makeFoodCardSvg("#A3C4F3", "🍜", "Wok-Tossed Noodles") },
-  { words: ["vada pav", "dabeli", "burger", "roll", "kathi"], url: makeFoodCardSvg("#FFCFD2", "🌯", "Street Roll & Bite") },
-  { words: ["pani puri", "bhel", "chaat", "samosa", "pakora"], url: makeFoodCardSvg("#FDE4CF", "🥟", "Tangy Indian Chaat") },
-  { words: ["paratha", "bhature", "chole", "naan", "roti", "parotta"], url: makeFoodCardSvg("#FBF8CC", "🫓", "Fresh Indian Breads") },
-  { words: ["salad", "quinoa", "sprouts", "bowl", "thali"], url: makeFoodCardSvg("#B9FBC0", "🥗", "Wholesome Healthy Bowl") },
-  { words: ["pizza", "pasta", "macaroni"], url: makeFoodCardSvg("#FFCFD2", "🍕", "Cheesy Italian Treat") },
-  { words: ["brownie", "cake", "pastry", "gulab", "jamun", "rasmalai", "chikki", "custard", "sweet", "dessert", "ice cream", "kulfi"], url: makeFoodCardSvg("#F1C0E8", "🍨", "Sweet Dessert Delight") },
+ const dishVisuals = [
+  { words: ["dosa", "dosai", "uttapam"], bg: "bg-[#FDE4CF]", emoji: "🥞", label: "Crispy South Indian Dosa" },
+  { words: ["idli", "idly", "vada", "vadai", "upma", "pongal"], bg: "bg-[#FBF8CC]", emoji: "🍛", label: "Steamed Tiffin Special" },
+  { words: ["biryani", "biriyani", "pulao", "khichdi"], bg: "bg-[#FFCFD2]", emoji: "🍲", label: "Aromatic Dum Biryani" },
+  { words: ["rice", "lemon rice", "jeera rice", "fried rice"], bg: "bg-[#F1C0E8]", emoji: "🍚", label: "Flavorful Rice Bowl" },
+  { words: ["chicken", "chettinad", "kung pao", "rogan josh", "mutton"], bg: "bg-[#FDE4CF]", emoji: "🍗", label: "Spiced Meat Delicacy" },
+  { words: ["fish", "prawn", "crab", "coastal"], bg: "bg-[#CFBAF0]", emoji: "🦐", label: "Coastal Seafood Special" },
+  { words: ["paneer", "manchurian", "chilli"], bg: "bg-[#B9FBC0]", emoji: "🧀", label: "Rich Paneer & Veg" },
+  { words: ["dal", "makhani", "bhaji", "pav bhaji", "curry", "masala"], bg: "bg-[#FBF8CC]", emoji: "🥘", label: "Signature Curry & Masala" },
+  { words: ["noodle", "noodles", "hakka", "chow mein"], bg: "bg-[#A3C4F3]", emoji: "🍜", label: "Wok-Tossed Noodles" },
+  { words: ["vada pav", "dabeli", "burger", "roll", "kathi"], bg: "bg-[#FFCFD2]", emoji: "🌯", label: "Street Roll & Bite" },
+  { words: ["pani puri", "bhel", "chaat", "samosa", "pakora"], bg: "bg-[#FDE4CF]", emoji: "🥟", label: "Tangy Indian Chaat" },
+  { words: ["paratha", "bhature", "chole", "naan", "roti", "parotta"], bg: "bg-[#FBF8CC]", emoji: "🫓", label: "Fresh Indian Breads" },
+  { words: ["salad", "quinoa", "sprouts", "bowl", "thali"], bg: "bg-[#B9FBC0]", emoji: "🥗", label: "Wholesome Healthy Bowl" },
+  { words: ["pizza", "pasta", "macaroni"], bg: "bg-[#FFCFD2]", emoji: "🍕", label: "Cheesy Italian Treat" },
+  { words: ["brownie", "cake", "pastry", "gulab", "jamun", "rasmalai", "chikki", "custard", "sweet", "dessert", "ice cream", "kulfi"], bg: "bg-[#F1C0E8]", emoji: "🍨", label: "Sweet Dessert Delight" },
 ];
 
-function getDishImage(dish: Dish) {
+function getDishVisual(dish: Dish) {
   const name = dish.name.toLowerCase();
-
-  const match = fallbackDishImages.find((rule) =>
+  const match = dishVisuals.find((rule) =>
     rule.words.some((word) => name.includes(word))
   );
-
-  if (match) return match.url;
-
-  return makeFoodCardSvg("#E9E5F2", "🍽️", dish.restaurant?.cuisine || "Chef's Special");
+  return (
+    match ?? {
+      bg: "bg-[#E9E5F2]",
+      emoji: "🍽️",
+      label: dish.restaurant?.cuisine || "Chef's Special",
+    }
+  );
 }
+
+
 
 
 export default function Home() {
@@ -367,13 +360,18 @@ async function addDishToCart(dishId: string) {
           </form>
         </div>
 
-              <div className="overflow-hidden rounded-[30px] border border-[#EEDAD4] shadow-lg">
-          <img
-            src={makeFoodCardSvg("#FDE4CF", "🌿✨", "Twiggy Genie · Chennai Food Magic")}
-            alt="Twiggy Genie Special"
-            className="h-[300px] w-full object-cover md:h-[380px]"
-          />
+                <div className="flex h-[300px] w-full flex-col items-center justify-center rounded-[30px] border border-[#EEDAD4] bg-gradient-to-br from-[#FDE4CF] via-[#FDF6F3] to-[#E9E5F2] p-8 text-center shadow-lg md:h-[380px]">
+          <div className="flex h-28 w-28 items-center justify-center rounded-full bg-white/80 text-6xl shadow-sm">
+            🌿✨
+          </div>
+          <p className="mt-5 text-2xl font-bold text-[#315B5B]">
+            Twiggy Genie
+          </p>
+          <p className="mt-1 text-sm font-medium text-[#71636B]">
+            A Little South Indian Soul · Chennai Food Magic
+          </p>
         </div>
+
 
 
 
@@ -531,13 +529,21 @@ async function addDishToCart(dishId: string) {
       .map((dish) => (
         <article key={dish.id} className="food-card overflow-hidden">
           
-<div className="h-36 overflow-hidden bg-[#E9E5F2]">
-  <img
-    src={getDishImage(dish)}
-    alt={dish.name}
-    className="h-full w-full object-cover"
-  />
-</div>
+{(() => {
+  const visual = getDishVisual(dish);
+  return (
+    <div
+      className={`flex h-36 flex-col items-center justify-center ${visual.bg} px-3 text-center`}
+    >
+      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/75 text-3xl shadow-sm">
+        {visual.emoji}
+      </span>
+      <span className="mt-2 text-xs font-semibold text-[#315B5B]">
+        {visual.label}
+      </span>
+    </div>
+  );
+  })()}
 
 
           <div className="p-4">
