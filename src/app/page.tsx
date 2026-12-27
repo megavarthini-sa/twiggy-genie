@@ -21,6 +21,7 @@ type CartItem = {
 type Dish = {
   id: string;
   name: string;
+  imageUrl: string | null;
   price: number;
   vegType: string;
   spiceLevel: number;
@@ -47,6 +48,37 @@ const categories = [
   "Healthy",
   "Desserts",
 ];
+
+const fallbackDishImages = [
+  { words: ["dosa", "dosai", "uttapam"], url: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=600" },
+  { words: ["idli", "idly", "vada", "pongal"], url: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600" },
+  { words: ["biryani", "biriyani", "pulao"], url: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=600" },
+  { words: ["rice", "fried rice"], url: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600" },
+  { words: ["chicken", "mutton", "fish", "prawn", "egg"], url: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" },
+  { words: ["paneer", "manchurian", "chilli"], url: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600" },
+  { words: ["noodle", "noodles", "chow mein"], url: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600" },
+  { words: ["pizza"], url: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" },
+  { words: ["burger"], url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" },
+  { words: ["pasta", "macaroni"], url: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" },
+  { words: ["cake", "pastry", "brownie"], url: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" },
+  { words: ["ice cream", "kulfi"], url: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" },
+  { words: ["samosa", "pakora", "bajji"], url: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=600" },
+  { words: ["parotta", "paratha", "naan", "chapati", "roti"], url: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600" },
+];
+
+function getDishImage(dish: Dish) {
+  if (dish.imageUrl) return dish.imageUrl;
+
+  const name = dish.name.toLowerCase();
+
+  const match = fallbackDishImages.find((rule) =>
+    rule.words.some((word) => name.includes(word))
+  );
+
+  return match?.url ??
+    "https://images.unsplash.com/photo-1547592180-85f173990554?w=600";
+}
+
 
 export default function Home() {
   const router = useRouter();
@@ -465,56 +497,64 @@ async function addDishToCart(dishId: string) {
     </span>
   </div>
 
-  {dishesLoading ? (
-    <p>Loading dishes...</p>
-  ) : (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {dishes
-        .filter(
-          (dish) =>
-            selectedCategory === "All" ||
-            dish.restaurant.cuisine.toLowerCase().includes(
-              selectedCategory.toLowerCase()
-            ) ||
-            dish.name.toLowerCase().includes(
-              selectedCategory.toLowerCase()
-            )
-        )
-        .slice(0, showAllDishes ? 10000 : 8)
-        .map((dish) => (
-          <article key={dish.id} className="food-card overflow-hidden">
-            <div className="flex h-36 items-center justify-center bg-[#E9E5F2] text-6xl">
-              {dish.vegType === "veg" ? "🥘" : "🍛"}
+  
+{dishesLoading ? (
+  <p>Loading dishes...</p>
+) : (
+  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {dishes
+      .filter(
+        (dish) =>
+          selectedCategory === "All" ||
+          dish.restaurant.cuisine.toLowerCase().includes(
+            selectedCategory.toLowerCase()
+          ) ||
+          dish.name.toLowerCase().includes(
+            selectedCategory.toLowerCase()
+          )
+      )
+      .slice(0, showAllDishes ? 10000 : 8)
+      .map((dish) => (
+        <article key={dish.id} className="food-card overflow-hidden">
+          
+<div className="h-36 overflow-hidden bg-[#E9E5F2]">
+  <img
+    src={getDishImage(dish)}
+    alt={dish.name}
+    className="h-full w-full object-cover"
+  />
+</div>
+
+
+          <div className="p-4">
+            <div className="flex justify-between gap-2">
+              <h4 className="font-bold text-[#315B5B]">
+                {dish.name}
+              </h4>
+              <span className="font-bold">₹{dish.price}</span>
             </div>
 
-            <div className="p-4">
-              <div className="flex justify-between gap-2">
-                <h4 className="font-bold text-[#315B5B]">
-                  {dish.name}
-                </h4>
-                <span className="font-bold">₹{dish.price}</span>
-              </div>
+            <p className="mt-1 text-xs text-[#71636B]">
+              {dish.restaurant.name}
+            </p>
 
-              <p className="mt-1 text-xs text-[#71636B]">
-                {dish.restaurant.name}
-              </p>
+            <p className="mt-2 text-xs text-[#71636B]">
+              ⭐ {dish.rating.toFixed(1)} · {dish.prepMinutes} min
+            </p>
 
-              <p className="mt-2 text-xs text-[#71636B]">
-                ⭐ {dish.rating.toFixed(1)} · {dish.prepMinutes} min
-              </p>
+            <button
+              onClick={() => addDishToCart(dish.id)}
+              disabled={addingDishId === dish.id}
+              className="mt-4 w-full rounded-full bg-[#C6532D] py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            >
+              {addingDishId === dish.id ? "Adding..." : "Add to Cart +"}
+            </button>
+          </div>
+        </article>
+      ))}
+  </div>
+)}
 
-              <button
-                onClick={() => addDishToCart(dish.id)}
-                disabled={addingDishId === dish.id}
-                className="mt-4 w-full rounded-full bg-[#C6532D] py-2.5 text-sm font-semibold text-white disabled:opacity-50"
-              >
-                {addingDishId === dish.id ? "Adding..." : "Add to Cart +"}
-              </button>
-            </div>
-          </article>
-        ))}
-    </div>
-  )}
 </div>
 <div className="mt-6 text-center">
   <button

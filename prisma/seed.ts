@@ -40,24 +40,27 @@ async function main() {
 
   console.log("Importing dishes...");
 
-  for (const dish of dishes) {
-    await prisma.dish.upsert({
-      where: { id: dish.id },
-      update: {},
-      create: {
-        id: dish.id,
-        restaurantId: dish.restaurant_id,
-        name: dish.name,
-        vegType: dish.veg_type,
-        jainFriendly: dish.jain_friendly,
-        spiceLevel: dish.spice_level,
-        allergens: dish.allergens,
-        price: dish.price,
-        prepMinutes: dish.prep_minutes,
-        rating: dish.rating,
-      },
-    });
-  }
+  for (let i = 0; i < dishes.length; i += 100) {
+  const batch = dishes.slice(i, i + 100);
+
+  await prisma.dish.createMany({
+    data: batch.map((dish:any) => ({
+      id: dish.id,
+      restaurantId: dish.restaurant_id,
+      name: dish.name,
+      vegType: dish.veg_type,
+      jainFriendly: dish.jain_friendly,
+      spiceLevel: dish.spice_level,
+      allergens: dish.allergens,
+      price: dish.price,
+      prepMinutes: dish.prep_minutes,
+      rating: dish.rating,
+    })),
+    skipDuplicates: true,
+  });
+
+  console.log(`Imported ${Math.min(i + 100, dishes.length)} / ${dishes.length} dishes`);
+}
 
   console.log(`Imported ${restaurants.length} restaurants.`);
   console.log(`Imported ${dishes.length} dishes.`);
