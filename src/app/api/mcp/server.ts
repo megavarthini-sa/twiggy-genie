@@ -317,6 +317,63 @@ server.tool(
   }
 );
 
+// TOOL: Remove dish from cart
+server.tool(
+  "remove_from_cart",
+  "Remove a selected dish completely from the authenticated user's cart using its dish ID.",
+  {
+    dishId: z.string(),
+  },
+  async ({ dishId }) => {
+    const cart = await prisma.cart.findUnique({
+      where: { userId },
+    });
+
+    if (!cart) {
+      return {
+        content: [{
+          type: "text",
+          text: "Your cart is empty.",
+        }],
+      };
+    }
+
+    const item = await prisma.cartItem.findFirst({
+      where: {
+        cartId: cart.id,
+        dishId,
+      },
+      include: {
+        dish: true,
+      },
+    });
+
+    if (!item) {
+      return {
+        content: [{
+          type: "text",
+          text: "This dish is not in your cart.",
+        }],
+      };
+    }
+
+    await prisma.cartItem.delete({
+      where: { id: item.id },
+    });
+
+    return {
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          success: true,
+          message: `${item.dish.name} removed from your cart successfully.`,
+        }),
+      }],
+    };
+  }
+);
+
+
 server.tool(
   "view_cart",
   "View the authenticated user's shopping cart.",
