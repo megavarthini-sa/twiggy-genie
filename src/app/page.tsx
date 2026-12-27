@@ -67,7 +67,13 @@ const fallbackDishImages = [
 ];
 
 function getDishImage(dish: Dish) {
-  if (dish.imageUrl) return dish.imageUrl;
+  // Only use database imageUrl if it is a direct image link (not just unsplash.com)
+  if (
+    dish.imageUrl &&
+    dish.imageUrl.includes("https://unsplash.com")
+  ) {
+    return dish.imageUrl;
+  }
 
   const name = dish.name.toLowerCase();
 
@@ -75,10 +81,17 @@ function getDishImage(dish: Dish) {
     rule.words.some((word) => name.includes(word))
   );
 
-  return match?.url ??
-    "https://images.unsplash.com/photo-1547592180-85f173990554?w=600";
-}
+  if (match) return match.url;
 
+  const extraImages = [
+    "https://unsplash.com",
+    "https://unsplash.com",
+    "https://unsplash.com",
+    "https://unsplash.com",
+  ];
+
+  return extraImages[dish.name.length % extraImages.length];
+}
 
 export default function Home() {
   const router = useRouter();
