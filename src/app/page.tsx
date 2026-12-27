@@ -259,7 +259,9 @@ async function addDishToCart(dishId: string) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ message: trimmed }),
+        body: JSON.stringify({ message: trimmed,
+          history:messages.slice(-10),
+         }),
       });
 
       const data = await response.json();

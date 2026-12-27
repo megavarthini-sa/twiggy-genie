@@ -55,8 +55,9 @@ You are Twiggy Genie. Let the food adventure begin!
 
 export async function generateGeminiResponse(
   prompt: string,
-  token: string
-) {
+  token: string,
+  history: { role: "user" | "assistant"; text: string }[] = []
+){
   const client = await connectToTwiggyMCP(token);
 
   try {

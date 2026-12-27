@@ -22,6 +22,7 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     const message = body.message;
+    const history=Array.isArray(body.history)?body.history:[];
 
     if (!message || typeof message !== "string") {
       return NextResponse.json(
@@ -86,7 +87,7 @@ export async function POST(request: Request) {
       }
     }
 
-    const reply = await generateGeminiResponse(message, token);
+    const reply = await generateGeminiResponse(message, token,history);
 
     return NextResponse.json({ reply });
   } catch (error) {
