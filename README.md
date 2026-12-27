@@ -1,27 +1,28 @@
 # 🌿 Twiggy Genie
+### Your Magical AI Food Ordering Companion
 
-**Your Magical AI Food Ordering Companion**
+Twiggy Genie is a food ordering application built around a simple idea: ordering food should be as easy as having a conversation.
 
-Twiggy Genie is an AI-powered food ordering platform that helps users discover restaurants, explore menus, manage carts and place orders through a conversational AI assistant.
+Instead of going through multiple pages to find something to eat, users can chat with Twiggy Genie, explore restaurants and dishes, manage their cart and place orders. The application also considers dietary preferences, food allergies and budget while helping users choose their meals.
 
-## ✨ Features
+## What can you do with Twiggy Genie?
 
-- **AI Food Assistant:** Chat with Twiggy Genie to discover food and restaurants.
-- **Restaurant Discovery:** Search restaurants by city, cuisine and rating.
-- **Menu Exploration:** Browse available dishes and prices.
-- **Smart Cart:** Add dishes, update quantities and view totals.
-- **Order Preview:** Review cart contents before placing an order.
-- **Secure Ordering:** Confirmation IDs prevent unauthorised order placement.
-- **Order Tracking:** Track and cancel orders.
-- **Personalised Food Safety:** Dietary preferences and allergen restrictions.
-- **Budget Protection:** Additional approval required when an order exceeds ₹2,000 or the user's budget.
-- **MCP Integration:** Access food ordering functionality through eight MCP tools.
+- **Chat with Twiggy:** Ask for food suggestions and get help finding something to eat.
+- **Find restaurants:** Search for restaurants based on city, cuisine and rating.
+- **Explore menus:** View available dishes and their prices.
+- **Manage your cart:** Add dishes, change quantities and check the total.
+- **Preview before ordering:** Review your order before confirming it.
+- **Track your orders:** Check order status and cancel orders.
+- **Set food preferences:** Add dietary preferences and allergens to your profile.
+- **Stay within budget:** Additional approval is required for orders exceeding the configured budget or ₹2,000.
+- **Use through MCP:** Connect compatible AI clients to the food ordering tools.
 
-## 🛠️ Technology Stack
+## Built With
 
-- Next.js
+Here are the main technologies used in this project:
+
+- Next.js and React
 - TypeScript
-- React
 - Tailwind CSS
 - MySQL
 - Prisma ORM
@@ -29,46 +30,49 @@ Twiggy Genie is an AI-powered food ordering platform that helps users discover r
 - Model Context Protocol (MCP)
 - Node.js
 
-## 🧩 MCP Tools
+## MCP Tools
 
-Twiggy Genie provides these eight tools:
+Twiggy Genie exposes eight tools through its MCP server:
 
-1. `search_restaurants`
-2. `get_menu`
-3. `add_to_cart`
-4. `view_cart`
-5. `preview_order`
-6. `place_order`
-7. `track_order`
-8. `cancel_order`
+1. `search_restaurants` – Find restaurants.
+2. `get_menu` – View a restaurant's menu.
+3. `add_to_cart` – Add dishes to the cart.
+4. `view_cart` – Check cart contents.
+5. `preview_order` – Preview an order and receive a confirmation ID.
+6. `place_order` – Place an order using the confirmation ID.
+7. `track_order` – Check order status.
+8. `cancel_order` – Cancel an order.
 
-## 🚀 Getting Started
+The MCP endpoint is:
 
-### Prerequisites
+`/mcp`
 
-- Node.js
+Every request requires a valid user authentication token.
+
+## Running the Project Locally
+
+### Requirements
+
+- Node.js and npm
 - MySQL
-- npm
-- Google Gemini API key
+- A Google Gemini API key
 
-### Installation
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/megavarthini-sa/twiggy-genie.git
 cd twiggy-genie
 ```
 
-Install dependencies:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### Environment Variables
+### 3. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the root directory.
 
 ```env
 DATABASE_URL="mysql://USER:PASSWORD@localhost:3306/twiggy_genie"
@@ -76,64 +80,107 @@ GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 JWT_SECRET="YOUR_SECRET_KEY"
 ```
 
-Use your own credentials. Never commit `.env` to GitHub.
+Replace the sample values with your own credentials. An `.env.example` file is also included in the repository.
 
-### Database Setup
+Please do not upload your actual `.env` file or API keys to GitHub.
+
+### 4. Set up the database
 
 ```bash
 npx prisma migrate dev
 npx prisma db seed
 ```
 
-### Run the Application
+### 5. Start the application
 
 ```bash
 npm run dev
 ```
 
-Open:
+Open http://localhost:3000 in your browser.
 
-http://localhost:3000
+## Getting an Evaluation Token
 
-## 🧪 Evaluation
+The project provides an endpoint that creates a fresh user profile and returns an authentication token.
 
-Twiggy Genie includes an evaluation script containing 25 test scenarios.
+Send a POST request to:
 
-Run it using:
+`/api/eval/token`
+
+Example request:
+
+```json
+{
+  "diet": "veg",
+  "allergens": ["peanuts"],
+  "city": "Chennai",
+  "budget": 500
+}
+```
+
+Supported diets: `veg`, `jain`, `eggetarian`, `nonveg`.
+
+The response contains:
+
+```json
+{
+  "token": "YOUR_GENERATED_TOKEN"
+}
+```
+
+Use this token as a Bearer token when connecting to the MCP endpoint.
+
+## Evaluation Results
+
+I ran the evaluation script locally to check the main API operations and some invalid-input scenarios.
+
+**Latest run:**
+
+| Metric | Result |
+|---|---:|
+| Total checks | 25 |
+| Passed | 25 |
+| Failed | 0 |
+| Script-reported success rate | 100% |
+| Average tool calls | 1.00 |
+| Average response time | 38.36 ms |
+| API cost | Not measured |
+
+These are results from the current scripted API checks. They do not represent 25 complete natural-language ordering conversations, and they do not guarantee that every possible safety issue has been covered.
+
+Run the evaluation with:
 
 ```bash
 npx tsx eval.ts
 ```
 
-**Latest local evaluation results:**
+Set `TWIGGY_EMAIL` and `TWIGGY_PASSWORD` to the credentials of a registered account before running it.
 
-- Test scenarios: 25
-- Passed: 25
-- Failed: 0
-- Reported task success rate: 100%
-- Average tool calls: 1.00
-- Average latency: 41.68 ms
+## Safety and Order Confirmation
 
-These results represent the current scripted checks, not a guarantee of complete safety coverage. API cost is not yet measured.
+A few important checks are built into the application:
 
-## 🔐 Safety
+- Users are authenticated before accessing their data.
+- Dietary preferences and allergens are checked when retrieving menus and adding dishes.
+- Restaurant availability is checked before ordering.
+- Orders are previewed before placement.
+- A confirmation ID is required to place an order.
+- Confirmation IDs are checked for validity and expiry.
+- Additional approval is required for orders above the configured budget or ₹2,000.
+- Restaurant-provided descriptions are treated as untrusted data by the AI assistant.
 
-- User-specific authentication.
-- Dietary and allergen validation.
-- Restaurant availability checks.
-- Order preview before placement.
-- Expiring confirmation IDs.
-- Protection against fake confirmation IDs.
-- Additional approval for high-value orders.
+## Project Status
 
-## 📌 Project Status
+The main application, database integration, authentication, commerce APIs and MCP tools have been implemented.
 
-The application has completed its initial implementation and local evaluation. Further testing and deployment preparation are ongoing.
+The evaluation endpoint and the 25 scripted API checks have also been tested locally.
 
-## 👩‍💻 Contributors
+Deployment and further end-to-end testing remain part of the remaining work.
 
-Add your project team members here.
+## Contributors
 
-## 📄 License
+Add the names of the project team members here.
 
-Add your chosen project license here.
+## License
+
+A project license has not yet been specified.
