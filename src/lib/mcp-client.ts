@@ -1,4 +1,3 @@
-
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
@@ -8,8 +7,14 @@ export async function connectToTwiggyMCP(token: string) {
     version: "1.0.0",
   });
 
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL
+    ? process.env.NEXT_PUBLIC_APP_URL
+    : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
   const transport = new StreamableHTTPClientTransport(
-    new URL("http://localhost:3000/api/mcp"),
+    new URL(`${baseUrl}/api/mcp`),
     {
       requestInit: {
         headers: {

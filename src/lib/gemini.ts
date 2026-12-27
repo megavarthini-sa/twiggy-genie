@@ -81,7 +81,8 @@ export async function generateGeminiResponse(
 
     for (let i = 0; i < 8; i++) {
       const response = await ai.models.generateContent({
-        model: "gemini-3.5-flash-lite",
+        model: "gemini-2.5-flash",
+
         contents,
         config: {
           systemInstruction: twiggyInstructions,
